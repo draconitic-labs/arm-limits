@@ -1,0 +1,9 @@
+name = "arm-limits"
+defaultTargets = ["arm-limits"]
+
+[[lean_lib]]
+name = "ArmLimits"
+
+[[lean_exe]]
+name = "arm-limits"
+root = "Main"

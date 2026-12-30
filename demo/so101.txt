@@ -1,0 +1,10 @@
+# Limits for a simulated SO-101 arm at 50 ticks a second.
+# Angles are microradians. SPEED is microradians per tick, ACCEL microradians per tick per tick.
+# 40000 per tick is 2 radians a second. 4000 is 10 radians a second, per second.
+# NAME          LO       HI       SPEED  ACCEL  START
+shoulder_pan   -1000000  1000000  40000  4000   0
+shoulder_lift  -1200000   100000  40000  4000   0
+elbow_flex      -800000   400000  40000  4000   0
+wrist_flex      -800000   400000  40000  4000   0
+wrist_roll     -1500000  1500000  40000  4000   0
+gripper               0  1200000  40000  4000   0

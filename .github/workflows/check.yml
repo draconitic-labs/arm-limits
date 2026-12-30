@@ -1,0 +1,14 @@
+name: check
+on: [push, pull_request]
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: The proofs use only Lean's standard axioms
+        run: |
+          lake env lean Check.lean | tee axioms.txt
+          ! grep -E 'sorryAx|ofReduceBool|trustCompiler' axioms.txt
+      - name: Every position sent stays inside the limits
+        run: python3 demo/fuzz.py
