@@ -2,7 +2,8 @@ name: check
 on: [push, pull_request]
 jobs:
   proofs:
-    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { machine: [ubuntu-latest, ubuntu-24.04-arm] } }
+    runs-on: ${{ matrix.machine }}
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
