@@ -1,0 +1,9 @@
+# LeRobot's units: degrees from the middle of a joint's range, and 0 to 100 for the gripper.
+# These stop 3 degrees inside the ranges in the SO-101's model. Check them against your own arm.
+# NAME         LOW   HIGH  DEGREES/s  DEGREES/s2
+shoulder_pan   -107  107   115        570
+shoulder_lift  -97   97    115        570
+elbow_flex     -93   93    115        570
+wrist_flex     -92   92    115        570
+wrist_roll     -154  154   115        570
+gripper        2     98    150        700

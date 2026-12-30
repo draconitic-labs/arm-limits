@@ -4,7 +4,7 @@ jobs:
   proofs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
       - name: The proofs use only Lean's standard axioms
         run: |
@@ -12,3 +12,16 @@ jobs:
           ! grep -E 'sorryAx|ofReduceBool|trustCompiler' axioms.txt
       - name: Every position sent stays inside the limits
         run: python3 demo/fuzz.py
+  lerobot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: The LeRobot plugin, with a stand-in for the motors
+        run: |
+          uv venv
+          uv pip install -q --torch-backend cpu ./lerobot pytest
+          uv run --no-project pytest -q lerobot

@@ -65,13 +65,39 @@ A joint brakes when its field is missing or isn't a whole number. If your contro
 
 An answer took a median of 15 microseconds on an i5-12400, and 0.24 milliseconds at the 99.9th percentile.
 
-To repeat the simulation, get the arm's model and run the script:
+Choose limits that keep the arm clear of the table and itself. For the example file, 4,000 random poses and all 64 corners of the allowed range touched nothing in the simulator.
+
+## With LeRobot
+
+[`lerobot/`](lerobot) is a plugin that puts the filter in front of an SO-100 or SO-101 arm in [LeRobot](https://github.com/huggingface/lerobot). Install it into the same Python environment, after `lake build`:
+
+```bash
+pip install ./lerobot
+```
+
+Then use `so_follower_limited` as the robot's type in LeRobot's own commands, with your arm's port and your leader arm's settings:
+
+```bash
+lerobot-teleoperate \
+  --robot.type=so_follower_limited --robot.port=/dev/ttyACM0 --robot.id=my_arm \
+  --robot.limits=lerobot/so101.txt --robot.filter=$PWD/.lake/build/bin/arm-limits \
+  --robot.fps=60 --fps=60 \
+  --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_leader
+```
+
+`--robot.fps` must match the loop's own rate, because the filter counts time in ticks. [`lerobot/so101.txt`](lerobot/so101.txt) holds the limits in LeRobot's units, degrees for most joints. The plugin refuses `max_relative_target`, which would change positions after the filter.
+
+The motors count in steps of 0.09 degrees, and LeRobot rounds each position down to a whole step. So a joint's lower limit can be passed by up to one step.
+
+In [the tests](lerobot/test_limited.py) a stand-in for the motors records what they're told. Through thousands of random and broken requests, every position was inside the limits. The plugin hasn't moved a physical arm yet.
+
+## Repeat the simulation
+
+Get the arm's model and run the script:
 
 ```bash
 git clone --depth 1 https://github.com/google-deepmind/mujoco_menagerie ../menagerie
 uv run --with mujoco==4.2.0 --with numpy demo/run.py ../menagerie
 ```
-
-Choose limits that keep the arm clear of the table and itself. For the example file, 4,000 random poses and all 64 corners of the allowed range touched nothing in the simulator.
 
 [Apache License 2.0](LICENSE)

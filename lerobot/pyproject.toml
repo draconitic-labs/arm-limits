@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lerobot_robot_limited"
+version = "0.1.0"
+description = "An SO-100 or SO-101 arm for LeRobot that only gets positions inside proved limits"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = ["lerobot[feetech]"]
+
+[tool.setuptools]
+py-modules = ["lerobot_robot_limited"]
