@@ -65,6 +65,8 @@ A joint brakes when its field is missing or isn't a whole number. If your contro
 
 An answer took a median of 15 microseconds on an i5-12400, and 0.24 milliseconds at the 99.9th percentile.
 
+It also builds and passes its checks on 64-bit ARM Linux, the kind of processor in a Raspberry Pi 5 or an NVIDIA Jetson. It hasn't been tried on either board.
+
 Choose limits that keep the arm clear of the table and itself. For the example file, 4,000 random poses and all 64 corners of the allowed range touched nothing in the simulator.
 
 ## With LeRobot
