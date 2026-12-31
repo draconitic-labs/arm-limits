@@ -93,6 +93,10 @@ The motors count in steps of 0.09 degrees, and LeRobot rounds each position down
 
 In [the tests](lerobot/test_limited.py) a stand-in for the motors records what they're told. Through thousands of random and broken requests, every position was inside the limits. The plugin hasn't moved a physical arm yet.
 
+## With NVIDIA's robotics policy prover
+
+NVIDIA's OpenShell Research team has [a prototype](https://github.com/NVIDIA/OpenShell-Research/tree/main/projects/use-case-examples/robotics-policy-prover) that checks the path of a robot's hand before the robot moves. [`openshell/`](openshell) puts arm-limits after it. On 200 moves their prover approved, a solver that ignored the joint limits sent a joint up to 34 degrees past its limit. With arm-limits, no joint was sent past its limit, and no part of the simulated arm went over the prover's speed cap.
+
 ## Repeat the simulation
 
 Get the arm's model and run the script:
